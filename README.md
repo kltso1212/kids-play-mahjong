@@ -104,6 +104,7 @@
 | `sound.js` | 以 Web Audio API 即時合成開牌、推牌、補位、完成等音效。 |
 | `app.js` | 介面控制器：標題 → 執位 → 開枱流程、點擊輸入、逐步動畫、自動模式、結算同彩紙效果。 |
 | `README.md` | 本說明文件。 |
+| `favicon.svg` | 網頁分頁圖示（「中」字麻雀牌）。 |
 | `LICENSE` | MIT 授權條款。 |
 | `screenshots/` | README 用嘅遊戲截圖。 |
 

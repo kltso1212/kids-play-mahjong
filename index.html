@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小朋友齊打牌｜童年回憶 | 麻雀遊戲</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-tile" aria-hidden="true">中</span>
+        <div class="brand-text">
+          <h1>小朋友齊打牌</h1>
+          <span class="brand-sub">童年回憶 | 麻雀遊戲</span>
+        </div>
+      </div>
+
+      <div class="stats-pill" aria-live="polite">
+        <div class="stat-item">
+          <span class="stat-label">進度</span>
+          <strong id="stat-progress">0 / 144</strong>
+        </div>
+        <span class="stat-sep"></span>
+        <div class="stat-item">
+          <span class="stat-label">步數</span>
+          <strong id="stat-moves">0</strong>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="speed-group" role="group" aria-label="動畫速度">
+          <button class="speed-btn" data-speed="slow" title="慢速">慢</button>
+          <button class="speed-btn active" data-speed="normal" title="正常速度">中</button>
+          <button class="speed-btn" data-speed="fast" title="快速">快</button>
+          <button class="speed-btn" data-speed="turbo" title="極速">極</button>
+        </div>
+        <button id="btn-auto" class="ctrl-btn" title="自動代打／暫停">
+          <span id="btn-auto-icon">▶</span>
+          <span id="btn-auto-label">自動</span>
+        </button>
+        <button id="btn-reseat" class="ctrl-btn" title="重新執位">執位</button>
+        <button id="btn-restart" class="ctrl-btn" title="再來一局（保留座位）">重開</button>
+        <button id="btn-sound" class="ctrl-btn icon-only" title="開關音效" aria-label="開關音效">🔊</button>
+        <button id="btn-rules" class="ctrl-btn icon-only" title="玩法規則" aria-label="玩法規則">？</button>
+      </div>
+    </header>
+
+    <!-- Main Green Felt Mahjong Table -->
+    <main class="table-frame">
+      <div class="felt-surface">
+        <!-- Brass corners -->
+        <span class="corner tl" aria-hidden="true"></span>
+        <span class="corner tr" aria-hidden="true"></span>
+        <span class="corner bl" aria-hidden="true"></span>
+        <span class="corner br" aria-hidden="true"></span>
+
+        <div class="table-grid">
+          <!-- Seat 2: 對家 (Top) -->
+          <section id="board-2" class="player-panel seat-top" data-seat="2"></section>
+
+          <!-- Seat 3: 上家 (Left) -->
+          <section id="board-3" class="player-panel seat-left" data-seat="3"></section>
+
+          <!-- Center Stage -->
+          <section class="center-stage" aria-live="polite">
+            <div class="center-status">
+              <div id="turn-badge" class="turn-badge">準備執位</div>
+              <div id="action-text" class="action-text">揀一張蓋住嘅執位牌開始遊戲</div>
+            </div>
+
+            <div class="active-arena">
+              <div id="dir-arrow" class="dir-arrow hidden" aria-hidden="true">➜</div>
+              <div id="active-tile-slot" class="active-tile-slot">
+                <div class="arena-placeholder">
+                  <span class="arena-placeholder-char">牌</span>
+                  <span class="arena-placeholder-sub">等待開牌</span>
+                </div>
+              </div>
+              <div id="active-meta" class="active-meta"></div>
+            </div>
+
+            <div id="human-hint" class="human-hint hidden">
+              <span class="pulse-dot"></span>
+              <span id="human-hint-text">請撳你牌陣最底嗰行任何一隻蓋牌！</span>
+            </div>
+
+            <div class="mini-standings" id="mini-standings"></div>
+
+            <div class="history-strip" id="history-strip" aria-label="最近動態"></div>
+          </section>
+
+          <!-- Seat 1: 下家 (Right) -->
+          <section id="board-1" class="player-panel seat-right" data-seat="1"></section>
+
+          <!-- Seat 0: 你 / South (Bottom) -->
+          <section id="board-0" class="player-panel seat-bottom" data-seat="0"></section>
+        </div>
+      </div>
+    </main>
+
+    <!-- Flying tile animation layer -->
+    <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+    <!-- Confetti layer -->
+    <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+  </div>
+
+  <!-- 執位 (Seat & Suit Draw) Overlay -->
+  <div id="draw-modal" class="modal-backdrop hidden">
+    <div class="modal-card draw-card">
+      <div class="modal-header">
+        <h2>《小朋友齊打牌》執位</h2>
+        <p class="modal-desc">
+          決定每人負責收集邊一種花式，抽到 <strong>東</strong> 嘅玩家先手開牌。
+        </p>
+      </div>
+
+      <p class="draw-hint">撳任何一隻蓋住嘅執位牌，睇下你抽到咩花式！</p>
+
+      <div class="draw-tiles-row" id="draw-tiles-row">
+        <!-- Populated by app.js -->
+      </div>
+
+      <div id="draw-result" class="draw-result hidden"></div>
+
+      <div class="modal-actions">
+        <button id="btn-start-game" class="primary-btn hidden">開枱！</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over / Ranking Overlay -->
+  <div id="gameover-modal" class="modal-backdrop hidden">
+    <div class="modal-card result-card">
+      <div class="modal-header">
+        <button id="btn-close-gameover" class="close-btn" aria-label="查看牌桌" title="查看牌桌">✕</button>
+        <div class="modal-chip gold">全場 144 隻開晒！</div>
+        <h2 id="gameover-title">恭喜完成！</h2>
+        <p class="modal-desc" id="gameover-subtitle"></p>
+      </div>
+
+      <div id="ranking-list" class="ranking-list"></div>
+
+      <div class="summary-stats" id="summary-stats"></div>
+
+      <div class="modal-actions">
+        <button id="btn-play-again" class="primary-btn">再來一局</button>
+        <button id="btn-go-reseat" class="secondary-btn">重新執位</button>
+        <button id="btn-view-board" class="secondary-btn">查看牌桌</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rules Modal -->
+  <div id="rules-modal" class="modal-backdrop hidden">
+    <div class="modal-card rules-card">
+      <div class="modal-header">
+        <h2>玩法規則</h2>
+        <button id="btn-close-rules" class="close-btn" aria-label="關閉">✕</button>
+      </div>
+      <div class="rules-body">
+        <ol>
+          <li><strong>坊間叫法</strong>：「褪牌」／「4行9隻」／「9隻4行」／「甩牙仔」／「崩大碗」／「通坑渠」…</li>
+          <li><strong>144 隻牌陣</strong>：一副香港麻雀（筒 36 + 索 36 + 萬 36 + 番子 28 + 花 8）。4 位玩家每人 36 隻，全部反轉排成 <strong>4 行 × 9 欄</strong>。</li>
+          <li><strong>執位分工</strong>：抽 <strong>東、一筒、一索、一萬</strong> 決定每人收集嘅花式，抽到 <strong>東</strong> 嘅玩家負責番子連花並首先開牌。</li>
+          <li><strong>欄位對照</strong>：
+            <ul>
+              <li>筒子／索子／萬子：1–9 號對應第 1–9 欄</li>
+              <li>番子：東 1、南 2、西 3、北 4、中 5、發 6、白 7</li>
+              <li>花牌：<strong>春夏秋冬 = 第 8 欄</strong>、<strong>梅蘭竹菊 = 第 9 欄</strong></li>
+            </ul>
+          </li>
+          <li><strong>開牌</strong>：任意選擇一欄<strong>最底第 4 行</strong>嗰隻打出，上面 3 隻往下推一格。</li>
+          <li><strong>打牌</strong>：收到牌放去對應欄位最上面，成欄向下推一格；將最底嗰隻打出繼續。如果無牌可開，則任意開牌繼續。</li>
+          <li><strong>勝負</strong>：最快開晒全部 36 隻牌就贏，其餘玩家可繼續開牌玩到開晒為止。</li>
+        </ol>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-ok-rules" class="primary-btn">明晒！</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Title Screen -->
+  <div id="title-modal" class="modal-backdrop title-backdrop" role="dialog" aria-modal="true" aria-labelledby="title-heading">
+    <div class="title-card">
+      <div class="title-tiles" id="title-tiles" aria-hidden="true"></div>
+      <h2 id="title-heading" class="title-logo">小朋友齊打牌</h2>
+      <p class="title-tagline">有一種牌叫做「小朋友唔准打牌」</p>
+      <p class="title-desc">
+        大人唔准我哋打牌，唯有咁樣玩。
+      </p>
+      <div class="title-actions">
+        <button id="btn-title-start" class="primary-btn title-start-btn">開始遊戲</button>
+        <button id="btn-title-help" class="secondary-btn title-help-btn">玩法規則</button>
+      </div>
+      <p class="title-footnote">撳「開始遊戲」之後先抽執位牌，決定你負責嘅花式同邊個先手。</p>
+    </div>
+  </div>
+
+  <script src="tiles.js"></script>
+  <script src="engine.js"></script>
+  <script src="sound.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

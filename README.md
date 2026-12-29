@@ -7,7 +7,10 @@
 
 ## 網上試玩
 
-👉 **[立即試玩：https://kltso1212.github.io/kids-play-mahjong/](https://kltso1212.github.io/kids-play-mahjong/)**
+👉 **[立即試玩：https://kids-play-mahjong.vercel.app/](https://kids-play-mahjong.vercel.app/)**
+
+- 主要部署（Vercel）：https://kids-play-mahjong.vercel.app/
+- 鏡像（GitHub Pages）：https://kltso1212.github.io/kids-play-mahjong/
 
 唔使安裝，用瀏覽器打開就玩得。
 

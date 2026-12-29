@@ -46,6 +46,7 @@
         <button id="btn-restart" class="ctrl-btn" title="再來一局（保留座位）">重開</button>
         <button id="btn-sound" class="ctrl-btn icon-only" title="開關音效" aria-label="開關音效">🔊</button>
         <button id="btn-rules" class="ctrl-btn icon-only" title="玩法規則" aria-label="玩法規則">？</button>
+        <button id="btn-about" class="ctrl-btn icon-only" title="關於／使用條款" aria-label="關於／使用條款">ⓘ</button>
       </div>
     </header>
 
@@ -184,6 +185,56 @@
     </div>
   </div>
 
+  <!-- About / Terms Modal -->
+  <div id="about-modal" class="modal-backdrop hidden">
+    <div class="modal-card about-card" role="dialog" aria-modal="true" aria-labelledby="about-heading">
+      <div class="modal-header">
+        <h2 id="about-heading">關於《小朋友齊打牌》</h2>
+        <button id="btn-close-about" class="close-btn" aria-label="關閉" title="關閉">✕</button>
+      </div>
+      <div class="about-body">
+        <div class="about-author">
+          <div class="about-author-mark" aria-hidden="true">中</div>
+          <div>
+            <div class="about-author-name">KL Tso <span class="about-copy">© 2026</span></div>
+            <div class="about-author-links">
+              <a href="https://github.com/kltso1212" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <span aria-hidden="true">·</span>
+              <a href="https://github.com/kltso1212/kids-play-mahjong" target="_blank" rel="noopener noreferrer">原始碼</a>
+            </div>
+          </div>
+        </div>
+
+        <section class="about-section">
+          <h3>授權</h3>
+          <p>本專案以 <a href="https://github.com/kltso1212/kids-play-mahjong/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a> 授權，歡迎自由使用、修改及分享，只須保留版權聲明。</p>
+        </section>
+
+        <section class="about-section">
+          <h3>使用條款</h3>
+          <ul>
+            <li>本遊戲只供個人娛樂，不涉及任何賭博、金錢交易或獎賞。</li>
+            <li>遊戲按「現狀」提供，不附任何明示或暗示保證；作者不對因使用本遊戲而引致嘅任何損失負責。</li>
+            <li>遊戲入面嘅玩家名稱同對局結果純屬虛構及隨機。</li>
+          </ul>
+        </section>
+
+        <section class="about-section">
+          <h3>私隱</h3>
+          <p>本遊戲本身喺你嘅瀏覽器前端運作：不設帳戶、不收集或傳送任何個人資料，亦不使用 cookies 或追蹤工具。</p>
+        </section>
+
+        <section class="about-section">
+          <h3>智識產權</h3>
+          <p>麻雀牌 SVG 圖案、音效、程式碼及介面設計由 KL Tso 原創。</p>
+        </section>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-ok-about" class="primary-btn">明晒！</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Title Screen -->
   <div id="title-modal" class="modal-backdrop title-backdrop" role="dialog" aria-modal="true" aria-labelledby="title-heading">
     <div class="title-card">
@@ -198,6 +249,7 @@
         <button id="btn-title-help" class="secondary-btn title-help-btn">玩法規則</button>
       </div>
       <p class="title-footnote">撳「開始遊戲」之後先抽執位牌，決定你負責嘅花式同邊個先手。</p>
+      <p class="title-about-row">© 2026 KL Tso · <button id="btn-title-about" class="text-link-btn" type="button">關於／使用條款</button></p>
     </div>
   </div>
 

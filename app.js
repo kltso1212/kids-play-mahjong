@@ -36,6 +36,7 @@
   let wrongPickTimer = null;
   let history = [];
   let savedSuitOrder = null;
+  let aboutReturnFocus = null;
 
   // 執位 draw state
   let drawDeck = [];
@@ -63,6 +64,7 @@
     btnRestart: document.getElementById('btn-restart'),
     btnSound: document.getElementById('btn-sound'),
     btnRules: document.getElementById('btn-rules'),
+    btnAbout: document.getElementById('btn-about'),
     drawModal: document.getElementById('draw-modal'),
     drawTilesRow: document.getElementById('draw-tiles-row'),
     drawResult: document.getElementById('draw-result'),
@@ -79,10 +81,14 @@
     rulesModal: document.getElementById('rules-modal'),
     btnCloseRules: document.getElementById('btn-close-rules'),
     btnOkRules: document.getElementById('btn-ok-rules'),
+    aboutModal: document.getElementById('about-modal'),
+    btnCloseAbout: document.getElementById('btn-close-about'),
+    btnOkAbout: document.getElementById('btn-ok-about'),
     titleModal: document.getElementById('title-modal'),
     titleTiles: document.getElementById('title-tiles'),
     btnTitleStart: document.getElementById('btn-title-start'),
     btnTitleHelp: document.getElementById('btn-title-help'),
+    btnTitleAbout: document.getElementById('btn-title-about'),
   };
 
   function getSpeed() {
@@ -1082,11 +1088,24 @@
       if (e.target === dom.rulesModal) closeRulesModal();
     });
 
+    dom.btnAbout.addEventListener('click', openAboutModal);
+    dom.btnTitleAbout.addEventListener('click', openAboutModal);
+    dom.btnCloseAbout.addEventListener('click', closeAboutModal);
+    dom.btnOkAbout.addEventListener('click', closeAboutModal);
+    dom.aboutModal.addEventListener('click', (e) => {
+      if (e.target === dom.aboutModal) closeAboutModal();
+    });
+
     window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !dom.aboutModal.classList.contains('hidden')) {
+        closeAboutModal();
+        return;
+      }
       if (e.key === 'Escape' && !dom.rulesModal.classList.contains('hidden')) {
         closeRulesModal();
         return;
       }
+      if (!dom.aboutModal.classList.contains('hidden')) return;
       if (!dom.titleModal.classList.contains('hidden')) return;
       if (!dom.drawModal.classList.contains('hidden')) return;
       if (!dom.rulesModal.classList.contains('hidden')) return;
@@ -1106,6 +1125,20 @@
 
   function closeRulesModal() {
     dom.rulesModal.classList.add('hidden');
+  }
+
+  function openAboutModal() {
+    aboutReturnFocus = document.activeElement;
+    dom.aboutModal.classList.remove('hidden');
+    dom.btnOkAbout.focus();
+  }
+
+  function closeAboutModal() {
+    dom.aboutModal.classList.add('hidden');
+    if (aboutReturnFocus && typeof aboutReturnFocus.focus === 'function') {
+      aboutReturnFocus.focus();
+    }
+    aboutReturnFocus = null;
   }
 
   initEvents();
